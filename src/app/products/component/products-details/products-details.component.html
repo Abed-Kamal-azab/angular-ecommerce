@@ -1,0 +1,25 @@
+<div class="box">
+  @if(!isLoading){
+  <div class="row">
+    <div class="col-md-5 col-sm-12">
+      <img src="{{ data.image }}" alt="image" />
+    </div>
+    <div class="col-md-7 col-sm-12">
+      <div class="info">
+        <ul class="list-unstyled">
+          <li><strong>Title: </strong>{{ data.title }}</li>
+          <li><strong>Category: </strong>{{ data.category }}</li>
+          <li><strong>Description: </strong>{{ data.description }}</li>
+          <li><strong>Rate: </strong>{{ data.rating.rate }}</li>
+          <li><strong>Count: </strong>{{ data.rating.count }}</li>
+          <li><strong>Price: </strong>{{ data.price }} LE</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  } @if(isLoading){
+  <div class="text-center">
+    <app-spinner></app-spinner>
+  </div>
+  }
+</div>

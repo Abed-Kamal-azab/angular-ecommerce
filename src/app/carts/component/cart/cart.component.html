@@ -1,0 +1,70 @@
+<div class="CartBox">
+  <h1 class="text-danger">Shopping Cart</h1>
+  <div class="headCart">
+    <p class="lead">
+      you have <label class="text-danger">{{ cartProducts.length }}</label> item
+      in your cart
+    </p>
+    <span class="text-danger card-header" (click)="clearShoppingCart()"
+      >Clear Shopping Cart</span
+    >
+  </div>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Price</th>
+        <th style="width: 25%">Quantity</th>
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of cartProducts; track item.item.id; let index=$index ) {
+
+      <tr>
+        <td><img src="{{ item.item.image }}" alt="" /></td>
+        <td>{{ item.item.title }}</td>
+        <td>{{ item.item.price }} L.E</td>
+        <td>
+          <div class="quantity">
+            <button class="btn btn-dark" (click)="minusAmount(index)">-</button>
+            <input
+              type="number"
+              min="1"
+              class="form-control"
+              (change)="changeDetect()"
+              [(ngModel)]="item.quantity"
+            />
+            <button class="btn btn-dark" (click)="addAmount(index)">+</button>
+          </div>
+        </td>
+        <td>{{ item.item.price * item.quantity }} LE</td>
+        <td>
+          <button class="btn btn-danger" (click)="deleteProduct(index)">
+            Delete
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th>Total: {{ total }} L.E</th>
+        <th>
+          <button class="btn btn-success" (click)="addCart()">Order Now</button>
+        </th>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+@if(success){
+<div class="alert alert-success" role=" alert">
+  <strong>Well Done! </strong>Your order is successfully Send
+</div>
+}
